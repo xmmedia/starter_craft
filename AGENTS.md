@@ -696,6 +696,9 @@ section handle, no query needed:
 
 ## Important Notes
 
+- **Keep this file to what applies everywhere** (it's loaded into every agent's context, with a limit). A feature's
+  detail (a module, an integration, a complex block) goes in its doc in `docs/reference/`, with a short summary & the
+  doc's path here. When changing a feature, update its doc.
 - **Craft License**: Stored in `config/license.key` (not in git on staging/prod)
 - **Rebrand Assets**: Craft admin logo customizations in `config/rebrand/`, deployed to `storage/rebrand/`
 - **Session Storage**: Custom path in `storage/sessions/` (configured in `config/app.php`)
