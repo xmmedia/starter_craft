@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3f7d973b9082e3eb8459eacc1be4b3dd",
+    "content-hash": "26d2e1255031f03e2acacb65b33c9ce8",
     "packages": [
         {
             "name": "automattic/akismet-sdk",
@@ -8859,16 +8859,16 @@
         },
         {
             "name": "verbb/base",
-            "version": "3.0.23",
+            "version": "3.0.24",
             "source": {
                 "type": "git",
                 "url": "https://github.com/verbb/verbb-base.git",
-                "reference": "7d4dbb3eb3e380cc3576ab8932dcc8daab12b67c"
+                "reference": "4e55dd3ecb75660a7e8e972e3b70de534afe7fc0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/verbb/verbb-base/zipball/7d4dbb3eb3e380cc3576ab8932dcc8daab12b67c",
-                "reference": "7d4dbb3eb3e380cc3576ab8932dcc8daab12b67c",
+                "url": "https://api.github.com/repos/verbb/verbb-base/zipball/4e55dd3ecb75660a7e8e972e3b70de534afe7fc0",
+                "reference": "4e55dd3ecb75660a7e8e972e3b70de534afe7fc0",
                 "shasum": ""
             },
             "require": {
@@ -8905,16 +8905,16 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T12:37:31+00:00",
-            "published-time": "2026-11-27T12:37:37+00:00"
+            "time": "2026-11-28T23:19:01+00:00",
+            "published-time": "2026-11-28T23:19:06+00:00"
         },
         {
             "name": "verbb/field-manager",
-            "version": "4.0.13",
+            "version": "4.1.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/verbb/field-manager/zipball/6164c9a26963341da518c33569cc327b79d58427",
-                "reference": "6164c9a26963341da518c33569cc327b79d58427",
+                "url": "https://api.github.com/repos/verbb/field-manager/zipball/dd61d0e52b335e0decbe5ec731f166b569874a81",
+                "reference": "dd61d0e52b335e0decbe5ec731f166b569874a81",
                 "shasum": ""
             },
             "require": {
@@ -8943,7 +8943,7 @@
                     "homepage": "https://verbb.io"
                 }
             ],
-            "description": "A Craft CMS plugin for cloning, auditing, importing and exporting fields and field groups.",
+            "description": "A Craft CMS plugin for cloning, auditing, importing and exporting fields.",
             "keywords": [
                 "cms",
                 "craft",
@@ -8958,8 +8958,8 @@
                 "docs": "https://github.com/verbb/field-manager",
                 "rss": "https://github.com/verbb/field-manager/commits/v2.atom"
             },
-            "time": "2026-11-24T11:30:04+00:00",
-            "published-time": "2026-11-24T11:30:58+00:00"
+            "time": "2026-11-28T13:11:08+00:00",
+            "published-time": "2026-11-28T13:12:14+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
@@ -9353,11 +9353,11 @@
         },
         {
             "name": "wrav/oembed",
-            "version": "3.2.2",
+            "version": "3.2.3",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wrav/oembed/zipball/32a58c0cdec1ec4e2187aace2c4fbb4eaec178ad",
-                "reference": "32a58c0cdec1ec4e2187aace2c4fbb4eaec178ad",
+                "url": "https://api.github.com/repos/wrav/oembed/zipball/6e8f01196d9c17c857b7730fd5f69bee534649fd",
+                "reference": "6e8f01196d9c17c857b7730fd5f69bee534649fd",
                 "shasum": ""
             },
             "require": {
@@ -9413,8 +9413,8 @@
                 "docs": "https://github.com/wrav/oembed/blob/master/README.md",
                 "issues": "https://github.com/wrav/oembed/issues"
             },
-            "time": "2026-05-01T01:26:57+00:00",
-            "published-time": "2026-05-01T01:29:05+00:00"
+            "time": "2026-11-29T02:48:06+00:00",
+            "published-time": "2026-11-29T02:57:26+00:00"
         },
         {
             "name": "yiisoft/yii2",

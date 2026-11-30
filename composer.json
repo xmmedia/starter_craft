@@ -15,9 +15,9 @@
         "ether/seo": "^5.0.0",
         "hybridinteractive/craft-contact-form-extensions": "^5.1.2",
         "nystudio107/craft-vite": "^5.0.2",
-        "verbb/field-manager": "^4.0.13",
+        "verbb/field-manager": "^4.1.0",
         "vlucas/phpdotenv": "^5.4",
-        "wrav/oembed": "^3.2.2"
+        "wrav/oembed": "^3.2.3"
     },
     "require-dev": {
         "craftcms/generator": "^2.2",
