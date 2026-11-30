@@ -133,11 +133,12 @@ var_value() {
 }
 
 # The value goes in on stdin, as arguments show in the process list.
-# set_var <name> <value> <scope> [secret] — a secret is masked & protected in every scope
+# set_var <name> <value> <scope> [secret] — a secret is masked & protected in every scope. A production
+# run protects its other variables too, but not the shared "*" ones: staging deploys need them
 set_var() {
     local name="$1" value="$2" scope="$3" secret="${4:-}"
     local args=(variable set "$name" --scope "$scope" --raw -R "$PROJECT")
-    if [[ "$SCOPE" == "production" || "$secret" == "secret" ]]; then
+    if [[ ( "$SCOPE" == "production" && "$scope" != "*" ) || "$secret" == "secret" ]]; then
         args+=(--protected)
     fi
     [[ "$secret" == "secret" ]] && args+=(--masked)
