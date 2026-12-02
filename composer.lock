@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5d808644b84e88ec439c6a35f538081a",
+    "content-hash": "5978024369a24a0e8b6203032b1d6456",
     "packages": [
         {
             "name": "automattic/akismet-sdk",
@@ -8953,11 +8953,11 @@
         },
         {
             "name": "verbb/field-manager",
-            "version": "4.1.0",
+            "version": "4.1.1",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/verbb/field-manager/zipball/dd61d0e52b335e0decbe5ec731f166b569874a81",
-                "reference": "dd61d0e52b335e0decbe5ec731f166b569874a81",
+                "url": "https://api.github.com/repos/verbb/field-manager/zipball/6a655f6693f3167eafc3baa01eea894c1c2eac61",
+                "reference": "6a655f6693f3167eafc3baa01eea894c1c2eac61",
                 "shasum": ""
             },
             "require": {
@@ -9001,8 +9001,8 @@
                 "docs": "https://github.com/verbb/field-manager",
                 "rss": "https://github.com/verbb/field-manager/commits/v2.atom"
             },
-            "time": "2026-11-28T13:11:08+00:00",
-            "published-time": "2026-11-28T13:12:14+00:00"
+            "time": "2026-12-02T09:33:28+00:00",
+            "published-time": "2026-12-02T09:33:41+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
