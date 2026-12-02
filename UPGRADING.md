@@ -15,12 +15,26 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:craft-guidelines`
 - Call it after every step that runs package code, the project's own install & build steps included, so they never
   have the key on disk
 
+## Stylelint 18 (`28265e71`, Nov 2026)
+
+- `selector-no-unmatchable` fails on `:disabled` on a link (eg `a, .button-link { &:disabled {…} }`), as a link can't
+  be disabled: take `6c6c8119` (`.button-link:disabled` only) with it, & fix any project rules the same way
+
 ## Lando to DDEV (`624886b8`, Nov 2026)
 
 - One change spread over many files (`.ddev/`, the deleted `.lando.yml`, `config/vite.php`, `bin/check*`,
   `.env.example-local`, `.mcp.json`, `README.md`, `AGENTS.md`…). Apply it whole with `/xm:lando-to-ddev`, before or
   after a sync, never in pieces: a project half on each breaks. It also moves the local databases from Lando
 - Later DDEV commits (`5ccddb31` UTC, `200b6f15` `ddev vite`, `c5f77c82` checks) sync normally once it's in
+
+## Craft's built-in MCP server (`89b182fc`, Nov 2026)
+
+- Update Craft to 5.12 & run `craft up` before touching `config/project/`: if the YAML already has changes (eg the
+  plugin's entry removed), `craft up` runs the migrations but refuses to apply it, as the files are still at the old
+  schema version. `craft project-config/write` fixes that, but puts the plugin's entry back
+- Then remove the plugin: delete `plugins.mcp` from `project.yaml` & `config/mcp.php`, `composer remove
+  stimmt/craft-mcp`, & `craft up` uninstalls it. `craft plugin/uninstall mcp` doesn't work once the package is gone
+- The `--user` in `.mcp.json` must exist & be active locally, or the server won't start
 
 ## Setup & provisioning scripts in `bin/` (`2e5c2fa9`, `bbb52871`, Oct 2026)
 
