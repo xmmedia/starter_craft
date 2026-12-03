@@ -8,6 +8,16 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:craft-guidelines`, not here.
 
+## Rector 2.9 (`35d3db3a`, Dec 2026)
+
+- `SetList::IF` is gone, so an older `->withSets([… SetList::IF])` fails with "Undefined constant": remove it, & use
+  `withPreparedSets()` with `codeQuality` & `codingStyle`, which now hold its rules
+- `withPreparedSets(if:, earlyReturn:, instanceOf:)` only warn & are no longer applied: remove them
+- Rector errors on a removed rule in `withSkip()`: drop `FlipTypeControlToUseExclusiveTypeRector`,
+  `ObjectExplicitBoolCompareRector` & `Strict\DisallowedEmptyRuleFixerRector` if a project skips them
+- `ExplicitNullableObjectInstanceRector` is now in `codeQuality`: skip it, as the starter does, or it changes null
+  checks to `instanceof`
+
 ## Deploy SSH connection (`f0587e29`, Nov 2026)
 
 - `bin/ci_ssh_connect` replaces `ssh_retry` & `ssh-agent`: the key is now a file, so anything that relied on the agent
