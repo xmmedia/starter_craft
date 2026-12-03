@@ -279,6 +279,8 @@ Tailwind 4's Lightning CSS handles nesting and prefixing.
 
 /bin                    # check / check_full and the provisioning scripts
 
+/docs/reference         # Detail on individual features, linked from this file
+
 /storage                # Craft runtime files (logs, cache, sessions)
 ```
 
@@ -320,6 +322,10 @@ one, `ddev craft clear-caches/all`.
 4. **SeoModule** (`modules/seomodule/SeoModule.php`):
    - Keeps entries flagged "Hide from Search Engines" out of the sitemap — see
      **Page SEO** below
+   - Adds Craft MCP tools for the SEO plugin's redirects (`seo_redirects_list`, `_create`,
+     `_update`, `_delete`), gated on its `manageRedirects` permission. Redirects are in the
+     database, so they're mainly for staging & production — see
+     `docs/reference/seo-redirects-mcp.md`
 
 ### Frontend Build System
 
