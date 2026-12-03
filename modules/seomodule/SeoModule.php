@@ -13,7 +13,11 @@ declare(strict_types=1);
 namespace modules\seomodule;
 
 use craft\elements\Entry;
+use craft\events\RegisterComponentTypesEvent;
+use craft\services\Mcp;
 use ether\seo\controllers\sitemap\XmlController;
+use ether\seo\Seo;
+use modules\seomodule\mcp\Redirects;
 use yii\base\ActionEvent;
 use yii\base\Event;
 use yii\base\Module as BaseModule;
@@ -44,6 +48,7 @@ class SeoModule extends BaseModule
         parent::init();
 
         $this->filterSitemap();
+        $this->registerMcpTools();
 
         \Craft::info('SEO module loaded', __METHOD__);
     }
@@ -77,6 +82,16 @@ class SeoModule extends BaseModule
             }
 
             $event->result->content = self::removeUrlsFromSitemap((string) $event->result->content, $hidden);
+        });
+    }
+
+    private function registerMcpTools(): void
+    {
+        Event::on(Mcp::class, Mcp::EVENT_REGISTER_CAPABILITY_TYPES, static function (RegisterComponentTypesEvent $event): void {
+            // Seo::$i is only set while the plugin is installed & enabled
+            if (class_exists(Seo::class) && isset(Seo::$i)) {
+                $event->types[] = Redirects::class;
+            }
         });
     }
 
