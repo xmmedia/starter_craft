@@ -7,7 +7,7 @@
 
 {% if entry is defined and entry.seo is not null %}
     {%- set seo = entry.seo.one() %}
-    {%- if seo %}
+    {%- if seo and seo.pageTitle %}
         {%- set pageTitle = seo.pageTitle %}
     {%- endif %}
 {%- endif %}
