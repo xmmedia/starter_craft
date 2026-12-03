@@ -4,7 +4,7 @@ instructions: 'The number should include the country code, such as +1-403-555-55
 name: 'Phone Number'
 searchable: false
 settings:
-  fullGraphqlData: false
+  fullGraphqlData: true
   maxLength: 255
   showLabelField: true
   types:

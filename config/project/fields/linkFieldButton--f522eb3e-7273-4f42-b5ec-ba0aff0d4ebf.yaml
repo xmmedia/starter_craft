@@ -4,7 +4,7 @@ instructions: null
 name: 'Link - Button'
 searchable: false
 settings:
-  fullGraphqlData: false
+  fullGraphqlData: true
   maxLength: 255
   showLabelField: true
   typeSettings:

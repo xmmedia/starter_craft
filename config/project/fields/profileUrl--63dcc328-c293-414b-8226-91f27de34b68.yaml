@@ -4,7 +4,7 @@ instructions: null
 name: 'Profile URL'
 searchable: false
 settings:
-  fullGraphqlData: false
+  fullGraphqlData: true
   maxLength: 255
   showLabelField: true
   typeSettings:

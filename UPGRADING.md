@@ -8,6 +8,13 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:craft-guidelines`, not here.
 
+## Link labels through the Craft MCP (Dec 2026)
+
+- A Link field on GraphQL Mode "URL only" takes a plain string through MCP, so the label can't be set. The commit
+  turns on "Full data" for the starter's fields that show the Label field (`linkFieldButton`, `phoneNumber`,
+  `profileUrl`). Do the same for any Link field the project added that shows the Label field or has Advanced Fields on.
+  GraphQL is off, so nothing else changes
+
 ## Rector 2.9 (`35d3db3a`, Dec 2026)
 
 - `SetList::IF` is gone, so an older `->withSets([… SetList::IF])` fails with "Undefined constant": remove it, & use
