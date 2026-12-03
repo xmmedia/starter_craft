@@ -62,6 +62,13 @@ Rules that always apply go in `/xm:frontend-guidelines` & `/xm:craft-guidelines`
   `node_setup.sh` becomes `setup_node.sh` (`bbb52871`). `setup_server.sh` keeps its name
 - Update what calls them: `README.md`, `AGENTS.md` & any deploy notes
 
+## Vite `publicDir` off (`5757ea8d`, Sep 2026)
+
+- Every `craft.vite.asset('/images/…')` in the templates has to become `craft.vite.asset('public/images/…')` in
+  the same commit: with `publicDir: false` the dev server no longer serves `public/` at its base, so the old paths
+  404 in dev (eg the icon sprite). No check catches it & production hides it, as the manifest lookup matches on the
+  file name alone: grep the templates, then look at the icons in the browser with the dev server running
+
 ## Yarn's age gate (`0e0e01db`, Nov 2025 & `5d5b0cc8`, Aug 2026)
 
 - `npmMinimalAgeGate` in `.yarnrc.yml` makes `yarn up` skip anything published in the last 7 days, so an upgrade can
