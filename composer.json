@@ -8,7 +8,7 @@
         "ext-intl": "*",
         "automattic/akismet-sdk": "^1.5.0",
         "born05/craft-assetusage": "^4.2.1",
-        "craftcms/ckeditor": "^5.10.0",
+        "craftcms/ckeditor": "^5.11.0",
         "craftcms/cms": "^5.12.5",
         "craftcms/contact-form": "^3.2.0",
         "craftcms/contact-form-honeypot": "^2.2.1",
