@@ -11,10 +11,8 @@ return RectorConfig::configure()
         codeQuality: true,
         codingStyle: true,
         typeDeclarations: true,
-        if: true,
-        earlyReturn: true,
         carbon: true,
-        // no privatization, naming, namedArgs, instanceOf, rectorPreset
+        // no privatization, naming, namedArgs, rectorPreset
     )
     ->withComposerBased(twig: true)
     ->withPhpSets()

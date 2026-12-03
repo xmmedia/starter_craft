@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9384b39ab2c25dd662e4efbb86432a28",
+    "content-hash": "92734b187f646f3cb4a7b9bedeb94ac9",
     "packages": [
         {
             "name": "automattic/akismet-sdk",
