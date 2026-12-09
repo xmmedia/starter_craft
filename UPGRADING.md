@@ -8,6 +8,14 @@ Add an entry when a project has to do something the starter's diff & the package
 obvious, or you find a trap while upgrading a site that the next one will hit too. One line each: the trap & its fix.
 Rules that always apply go in `/xm:frontend-guidelines` & `/xm:craft-guidelines`, not here.
 
+## `@stylistic/eslint-plugin` 6 (Dec 2026)
+
+- The preset's new `list-style` rule replaces `array-bracket-spacing` & `object-curly-spacing`, so a project's
+  settings for those (eg `array-bracket-spacing: off`) silently stop applying & `[ a ]` fails lint. Move them into
+  `list-style`'s `overrides` (`"[]": "off"`, as the starter does)
+- `vue/object-curly-spacing` wraps the deprecated rule, so every lint run prints a deprecation warning until
+  `eslint-plugin-vue` moves to `list-style`. Keep the rule: it's the only check on spacing in template expressions
+
 ## Link labels through the Craft MCP (Dec 2026)
 
 - A Link field on GraphQL Mode "URL only" takes a plain string through MCP, so the label can't be set. The commit

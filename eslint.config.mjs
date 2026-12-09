@@ -73,7 +73,9 @@ export default defineConfig([
             "@stylistic/quote-props": "off",
 
             // the code has both [a] & [ a ]
-            "@stylistic/array-bracket-spacing": "off",
+            "@stylistic/list-style": ["error", {
+                "overrides": { "[]": "off" },
+            }],
             // minimum allows values aligned with extra spaces
             "@stylistic/key-spacing": ["error", { "mode": "minimum" }],
             "@stylistic/no-multi-spaces": ["error", {
