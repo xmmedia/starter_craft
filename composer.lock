@@ -8960,16 +8960,16 @@
         },
         {
             "name": "verbb/base",
-            "version": "3.0.24",
+            "version": "3.0.25",
             "source": {
                 "type": "git",
                 "url": "https://github.com/verbb/verbb-base.git",
-                "reference": "4e55dd3ecb75660a7e8e972e3b70de534afe7fc0"
+                "reference": "9ca6e05b4fce88042a4ad2f2c14964f53b6922cf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/verbb/verbb-base/zipball/4e55dd3ecb75660a7e8e972e3b70de534afe7fc0",
-                "reference": "4e55dd3ecb75660a7e8e972e3b70de534afe7fc0",
+                "url": "https://api.github.com/repos/verbb/verbb-base/zipball/9ca6e05b4fce88042a4ad2f2c14964f53b6922cf",
+                "reference": "9ca6e05b4fce88042a4ad2f2c14964f53b6922cf",
                 "shasum": ""
             },
             "require": {
@@ -9006,8 +9006,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-28T23:19:01+00:00",
-            "published-time": "2026-11-28T23:19:06+00:00"
+            "time": "2026-12-09T10:21:22+00:00",
+            "published-time": "2026-12-09T10:21:28+00:00"
         },
         {
             "name": "verbb/field-manager",
@@ -12034,16 +12034,16 @@
         },
         {
             "name": "rector/rector",
-            "version": "2.9.3",
+            "version": "2.9.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "46b7a6fc58f6ee2a297fd30ef539f8c0c45aaa22"
+                "reference": "7c28bf98472657d5ab645fcaeea680917727fd28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/46b7a6fc58f6ee2a297fd30ef539f8c0c45aaa22",
-                "reference": "46b7a6fc58f6ee2a297fd30ef539f8c0c45aaa22",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/7c28bf98472657d5ab645fcaeea680917727fd28",
+                "reference": "7c28bf98472657d5ab645fcaeea680917727fd28",
                 "shasum": ""
             },
             "require": {
@@ -12080,7 +12080,7 @@
             ],
             "support": {
                 "issues": "https://github.com/rectorphp/rector/issues",
-                "source": "https://github.com/rectorphp/rector/tree/2.9.3"
+                "source": "https://github.com/rectorphp/rector/tree/2.9.4"
             },
             "funding": [
                 {
@@ -12088,8 +12088,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T16:49:31+00:00",
-            "published-time": "2026-12-04T16:49:39+00:00"
+            "time": "2026-12-07T22:25:11+00:00",
+            "published-time": "2026-12-07T22:25:17+00:00"
         },
         {
             "name": "sebastian/diff",
