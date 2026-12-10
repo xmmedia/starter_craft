@@ -370,6 +370,11 @@ one, `ddev craft clear-caches/all`.
   `data-fail-message`. Field errors are inserted as text; only CMS-authored or
   Craft-verified messages are set as HTML
 
+**Skip link**: "Skip to main content" is the first link in `_layout.twig`, hidden until
+focused, and goes to `<main id="main">`. To skip past something at the top of every page
+(e.g. a hero), override the `skip_link_target` block with another element's `#id`, and give
+that element `tabindex="-1"` so the focus moves too.
+
 **Mobile menu**:
 - A `<dialog>` in `_layout.twig`, opened/closed via invoker commands (`command`/`commandfor`) — no JS needed
 - `public/js/src/common/menu.js` adds a fallback for browsers without invoker support, and closes the dialog on link clicks and at the `md` breakpoint

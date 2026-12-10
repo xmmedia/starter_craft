@@ -38,6 +38,10 @@
 <body{% if body_attributes is defined %}{{ body_attributes }}{% endif %}>
 {{ beginBody() }}
 
+{# to land somewhere else, e.g. after a hero, override the block with that element's #id;
+   it needs tabindex="-1" too, so the focus moves there and not only the scroll position #}
+<a href="{% block skip_link_target %}#main{% endblock %}" class="skip-link">Skip to main content</a>
+
 <div>
     {% block body %}
         {% block header %}
@@ -121,7 +125,7 @@
         {% endblock header %}
 
         {% block content_wrap %}
-            <main>
+            <main id="main" tabindex="-1" class="focus:outline-none">
                 {% block content %}
                 {% endblock content %}
             </main>
