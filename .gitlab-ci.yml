@@ -113,10 +113,14 @@ static:
     - remote "cp -a $SHARED/.env $RELEASE/.env"
     # switch to new version
     - remote "ln -sfn $RELEASE $REMOTE_BASE/current"
+    # signal only: the wait is before removing old releases, so it doesn't hold up craft up
+    - remote "bash $RELEASE/bin/stop_queue_runners $RELEASES $RELEASE 0" || echo "Warning - couldn't stop the queue runners"
     # apply changes to craft config, migrations
     - |
       craft $REMOTE_BASE/current up
       craft $REMOTE_BASE/current clear-caches/all
+    # a runner writing into an old release makes rm fail
+    - remote "bash $RELEASE/bin/stop_queue_runners $RELEASES $RELEASE" || echo "Warning - queue runners still on an older release"
     # remove >2 releases
     - remote "ls -1d $RELEASES/* | sort -rg | tail -n +3 | xargs /bin/rm -rf"
     # test if website is up

@@ -399,6 +399,11 @@ that element `tabindex="-1"` so the focus moves too.
   `current`, then `craft up` + clear caches, keeping the 2 most recent
   releases. The job fails if the site doesn't return 200 afterwards. Read `.gitlab-ci.yml`
   for the exact steps
+- **The queue**: after flipping `current`, `bin/stop_queue_runners` sends `SIGTERM` to queue
+  runners still on an older release, so they stop running old code (each finishes its current
+  job & exits; needs `pcntl`). The cron starts the next one from the new release. The deploy
+  waits up to a minute for them before removing old releases, as a runner writing into one
+  makes `rm` fail. Both steps only warn on failure; the removal still fails the deploy
 
 **Shared Directories** (persist across deploys):
 - `storage/` - logs, cache, sessions, rebrand assets
@@ -437,7 +442,7 @@ output style; keep them in sync when editing either one.
 - `preloadSingles()` — singles are preloaded so they act like the old globals
 - `enableTwigSandbox()`, `enableGql(false)`, `sendPoweredByHeader(false)`
 - `runQueueAutomatically()` is on only when `DEV_MODE` — prod/staging need the
-  every-minute cron
+  queue cron (`bin/provision_site`: every 5 minutes on production, 15 on staging)
 - `transformSvgs(false)`, `upscaleImages(false)`, `maxUploadFileSize('50M')`
 
 **Entry Types and Sections**:
@@ -560,7 +565,7 @@ section handle, no query needed:
   and shows in Utilities → Queue Manager. The retry delay *is* the TTR — the queue only
   re-reserves a job once its reservation times out
 - Depends on the queue actually running: `runQueueAutomatically` is off outside dev, so
-  prod/staging need the every-minute cron. If it stops, nothing sends. Submissions
+  prod/staging need the queue cron. If it stops, nothing sends. Submissions
   themselves aren't lost either way — Contact Form Extensions saves them to the DB
   (`enableDatabase`) before the send is attempted
 

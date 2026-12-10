@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Sends SIGTERM to Craft queue runners started from an older release, so each finishes its
+# current job & exits, then waits up to <wait> seconds (0: don't wait) for them and their jobs.
+#
+# Usage: bin/stop_queue_runners <releases dir> <new release dir> [wait seconds, default 60]
+
+set -uo pipefail
+
+RELEASES=$(realpath "${1:?releases dir required}") || exit 1
+RELEASE=$(realpath "${2:?new release dir required}") || exit 1
+WAIT=${3:-60}
+
+PHP='^[^ ]*php[0-9.]* \./craft queue/'
+
+# a process's cwd is the physical release it was started from (the cron does `cd current`)
+old_release_pids () {
+    local pid cwd
+    for pid in $(pgrep -u "$(id -un)" -f "$1"); do
+        cwd=$(readlink "/proc/$pid/cwd") || continue
+        if [[ $cwd == "$RELEASES"/* && $cwd != "$RELEASE" && $cwd != "$RELEASE"/* ]]; then
+            echo "$pid"
+        fi
+    done
+}
+
+show () {
+    local pid
+    for pid in "$@"; do
+        echo "  $pid $(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)"
+    done
+}
+
+# only the runners: each one finishes the job it's running (queue/exec) before exiting
+runners=$(old_release_pids "${PHP}run")
+if [[ -n $runners ]]; then
+    echo "Stopping queue runners on an older release:"
+    # shellcheck disable=SC2086
+    show $runners
+    # shellcheck disable=SC2086
+    kill -TERM $runners 2>/dev/null
+fi
+
+deadline=$((SECONDS + WAIT))
+while pids=$(old_release_pids "${PHP}(run|exec)"); [[ -n $pids ]]; do
+    if ((SECONDS >= deadline)); then
+        if ((WAIT > 0)); then
+            echo "Still running on an older release after ${WAIT}s:"
+            # shellcheck disable=SC2086
+            show $pids
+            exit 1
+        fi
+        exit 0
+    fi
+    sleep 2
+done
+
+echo "No queue runners on an older release"
