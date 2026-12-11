@@ -49,8 +49,10 @@ export default defineConfig(({ command, isPreview }) => {
             assetsInlineLimit: 0,
             manifest: true,
         },
-        css: {
-            devSourcemap: true,
+        dev: {
+            sourcemap: {
+                css: true,
+            },
         },
         resolve: {
             alias: {
