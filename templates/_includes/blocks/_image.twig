@@ -1,14 +1,31 @@
+{# @todo-craft adjust the maximum width to match the design maximum width #}
+{# 1280 is the maximum width of the whole content grid minus the padding (32x2), 12 is the number of columns #}
+{% set gridWidth = 1280 - 64 %}
+
 {% if block.imageAspectRatio == 'custom' %}
-    {# use imageWideLarge as the base, but change the width/height to the custom size #}
-    {% set imageTransform = {
-        transform: 'imageWideLarge',
-        width: block.customImageDimensions.imageWidth,
-        height: block.customImageDimensions.imageHeight,
-    } %}
+    {% set customWidth = block.customImageDimensions.imageWidth %}
+    {% set customHeight = block.customImageDimensions.imageHeight %}
+
+    {# the width is capped at the grid's width, as the image is never shown wider (srcset covers high density screens) #}
+    {% if customWidth and customHeight %}
+        {# crop to the entered size, scaling the height down with the width to keep the entered proportions #}
+        {% set imageTransform = {
+            transform: 'imageWideLarge',
+            width: min(customWidth, gridWidth),
+            height: (customHeight * min(customWidth, gridWidth) / customWidth) | round,
+        } %}
+    {% else %}
+        {# keep the image's own proportions, scaled to fit within the entered width or height #}
+        {# a blank width uses the grid's width, otherwise the transform is the full size original #}
+        {% set imageTransform = {
+            transform: 'imageWideLarge',
+            mode: 'fit',
+            width: min(customWidth ?: gridWidth, gridWidth),
+            height: customHeight ?: null,
+        } %}
+    {% endif %}
 {% else %}
-    {# @todo-craft adjust the maximum width to match the design maximum width #}
-    {# 1280 is the maximum width of the whole content grid minus the padding (32x2), 12 is the number of columns #}
-    {% set blockWidth = block.blockWidth * (1280 - 64) / 12 %}
+    {% set blockWidth = block.blockWidth * gridWidth / 12 %}
     {% set imageTransform = 'image' ~ block.imageAspectRatio | title ~ (blockWidth <= 720 ? 'Small' : 'Large') %}
 {% endif %}
 
