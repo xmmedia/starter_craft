@@ -17,7 +17,7 @@
         "nystudio107/craft-vite": "^5.0.2",
         "verbb/field-manager": "^4.1.1",
         "vlucas/phpdotenv": "^5.4",
-        "wrav/oembed": "^3.2.3"
+        "wrav/oembed": "^3.2.4"
     },
     "require-dev": {
         "craftcms/generator": "^2.2",

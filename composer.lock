@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7b8217291c60b913b46e7fbfc88dadc2",
+    "content-hash": "981fec480e4182148e253d937bf0d674",
     "packages": [
         {
             "name": "automattic/akismet-sdk",
@@ -9476,11 +9476,11 @@
         },
         {
             "name": "wrav/oembed",
-            "version": "3.2.3",
+            "version": "3.2.4",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wrav/oembed/zipball/6e8f01196d9c17c857b7730fd5f69bee534649fd",
-                "reference": "6e8f01196d9c17c857b7730fd5f69bee534649fd",
+                "url": "https://api.github.com/repos/wrav/oembed/zipball/1df35bcb41ff085c292ef98c7544bb5206e1af14",
+                "reference": "1df35bcb41ff085c292ef98c7544bb5206e1af14",
                 "shasum": ""
             },
             "require": {
@@ -9536,8 +9536,8 @@
                 "docs": "https://github.com/wrav/oembed/blob/master/README.md",
                 "issues": "https://github.com/wrav/oembed/issues"
             },
-            "time": "2026-11-29T02:48:06+00:00",
-            "published-time": "2026-11-29T02:57:26+00:00"
+            "time": "2026-12-12T11:10:02+00:00",
+            "published-time": "2026-12-12T11:10:42+00:00"
         },
         {
             "name": "yiisoft/yii2",
