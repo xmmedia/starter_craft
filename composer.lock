@@ -1979,16 +1979,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.19.0",
+            "version": "7.19.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324"
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
-                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
                 "shasum": ""
             },
             "require": {
@@ -2087,7 +2087,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.19.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
             },
             "funding": [
                 {
@@ -2103,8 +2103,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:25:19+00:00",
-            "published-time": "2026-12-15T23:25:55+00:00"
+            "time": "2026-12-17T00:46:39+00:00",
+            "published-time": "2026-12-17T00:47:48+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -3495,16 +3495,16 @@
         },
         {
             "name": "moneyphp/money",
-            "version": "v4.10.0",
+            "version": "v4.10.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/moneyphp/money.git",
-                "reference": "8b7d0557d5583999f656cce22f0a177d3d040039"
+                "reference": "bb4fb84b5c1183e9c9a1c801d8d90ba7104e7e7a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/moneyphp/money/zipball/8b7d0557d5583999f656cce22f0a177d3d040039",
-                "reference": "8b7d0557d5583999f656cce22f0a177d3d040039",
+                "url": "https://api.github.com/repos/moneyphp/money/zipball/bb4fb84b5c1183e9c9a1c801d8d90ba7104e7e7a",
+                "reference": "bb4fb84b5c1183e9c9a1c801d8d90ba7104e7e7a",
                 "shasum": ""
             },
             "require": {
@@ -3578,10 +3578,10 @@
             ],
             "support": {
                 "issues": "https://github.com/moneyphp/money/issues",
-                "source": "https://github.com/moneyphp/money/tree/v4.10.0"
+                "source": "https://github.com/moneyphp/money/tree/v4.10.1"
             },
-            "time": "2026-11-23T19:18:31+00:00",
-            "published-time": "2026-11-23T19:19:11+00:00"
+            "time": "2026-12-16T21:02:13+00:00",
+            "published-time": "2026-12-16T21:02:54+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -4848,16 +4848,16 @@
         },
         {
             "name": "pixelandtonic/graphql-php",
-            "version": "v14.11.10.1",
+            "version": "v14.11.10.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pixelandtonic/graphql-php.git",
-                "reference": "fdb4a288878fc9ee449245e17209d676fc7c57fd"
+                "reference": "136896ea2d5cffeece788ab36c5fe274e619e72b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pixelandtonic/graphql-php/zipball/fdb4a288878fc9ee449245e17209d676fc7c57fd",
-                "reference": "fdb4a288878fc9ee449245e17209d676fc7c57fd",
+                "url": "https://api.github.com/repos/pixelandtonic/graphql-php/zipball/136896ea2d5cffeece788ab36c5fe274e619e72b",
+                "reference": "136896ea2d5cffeece788ab36c5fe274e619e72b",
                 "shasum": ""
             },
             "require": {
@@ -4876,8 +4876,7 @@
                 "phpstan/phpstan-strict-rules": "0.12.9",
                 "phpunit/phpunit": "^7.2 || ^8.5",
                 "psr/http-message": "^1.0",
-                "react/promise": "2.*",
-                "simpod/php-coveralls-mirror": "^3.0"
+                "react/promise": "2.*"
             },
             "suggest": {
                 "psr/http-message": "To use standard GraphQL server",
@@ -4900,7 +4899,7 @@
                 "graphql"
             ],
             "support": {
-                "source": "https://github.com/pixelandtonic/graphql-php/tree/v14.11.10.1"
+                "source": "https://github.com/pixelandtonic/graphql-php/tree/v14.11.10.4"
             },
             "funding": [
                 {
@@ -4908,8 +4907,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-04-14T15:27:52+00:00",
-            "published-time": "2026-04-14T15:34:38+00:00"
+            "time": "2026-12-17T14:13:46+00:00",
+            "published-time": "2026-12-17T14:13:52+00:00"
         },
         {
             "name": "pixelandtonic/imagine",
