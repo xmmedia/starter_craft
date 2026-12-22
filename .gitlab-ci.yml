@@ -104,7 +104,7 @@ static:
     # make craft console file executable
     - remote "chmod u+x $RELEASE/craft"
     # ensure platform has all requirements & install packages on the server
-    - remote "$SERVER_PHP_PATH -v; echo; cd $RELEASE && $SERVER_PHP_PATH composer.phar check-platform-reqs && $SERVER_PHP_PATH composer.phar install --no-dev --no-interaction --no-progress"
+    - remote "$SERVER_PHP_PATH -v; echo; cd $RELEASE && $SERVER_PHP_PATH composer.phar check-platform-reqs --no-dev && $SERVER_PHP_PATH composer.phar install --no-dev --no-interaction --no-progress"
     # move craft rebrand logos into place
     - remote "rm -rf $SHARED/storage/rebrand && cp -ar $RELEASE/config/rebrand $SHARED/storage"
     # link shared folders
